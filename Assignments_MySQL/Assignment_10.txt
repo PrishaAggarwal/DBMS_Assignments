@@ -1,0 +1,94 @@
+--Assignment_10
+-- sometimes the server buffers in showing the result we write always 
+-- SET SERVEROUTPUT ON;
+
+--TO accept input from user just use 
+--num NUMBER := &Enter_Number;
+
+--Functions and Procedures
+
+--Functions explained
+-- A function is named block that accepts input parameters and returns a single value
+-- Can be used in select statements or procedural(step by step) logic
+
+--in pl-sql u have 3 parts 
+--  declaration where u declare variables like a int
+-- executable code starts with BEGIN and END where u do programming
+-- "=" is used to compare 2 things here
+-- := is used for assignment
+-- 3rd part is exception handling where u can mention errors
+
+--PROCEDURES OF 2 TYPES 
+--anonymous/unnamed/local procedures
+-- named/stored procedures
+
+
+--small piece of code stored in memory and named it is named procedure
+
+-- whereas suppose tumnein locally ek session start kiya and osmein ek procedure banaya...after ending the session oss procedure ka kahi Nishan nhi rahega...u have to write it again
+
+--session se bahar jaoge and 10 din baad aaoge stored procedure vhi rehta hai...tumhein baar baar syntax nhi likhna padega..performance increases
+
+-- EXAMPLE WHERE MULTIPLYING 2 NUMBERS PROCEDURES (UNNAMED)
+
+Declare
+	Num1 number(2)
+	Num2 number(2)
+	Mul number(4)
+
+#number is where float can be accepted with strict precision where in float there is no strict precision
+
+#creating a procedure
+Procedure multiplication(Num 1 IN number,Num2 IN number, Mul OUT number) IS
+
+#IN means input and OUT means output
+Begin
+
+	Mul:= Num1*Num2;
+
+End multiplication;
+
+#Calling a procedure
+
+Begin
+	Num1 := &num1;
+	Num2 := &num2;
+	Multiplication(num1,num2,mul);
+	DBMS_output.put_line(mul);
+End;
+
+--EXAMPLE WHERE ADDITION 2 NUMBERS (NAMED)
+
+CREATE OR REPLACE PROCEDURE ADDITION(Num1 IN number,Num2 IN number, Sum1 OUT number) IS/AS
+Begin
+Sum1:= Num1 + Num2
+End;
+
+Declare
+
+	num1 number(2);
+	num2 number(2);
+	sum1 number(4);
+
+Begin
+	Num1 := &num1;
+	Num2 := &num2;
+	addition(num1,num2,sum1);
+
+DBMS_OUTPUT.PUT_LINE(sum1);
+
+--replace likhte hia so that we can change whatever we want later in the procedure in that name
+
+--FETCHING DATA FROM DATABASE USING PROCEDURES
+
+DECLARE 
+	a number(5);
+	b number(5);
+	t number(5):
+
+BEGIN 
+	SELECT TA,DA into a,b from emp  where EMP_id=10;
+	t:= a+b;
+	update emp set total=t where Emp_id=10;
+END;
+

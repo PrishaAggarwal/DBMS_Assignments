@@ -1,0 +1,137 @@
+--Assignment_6
+--GROUP BY is used to divide further into smaller groups taki onpar functions laga sake
+
+CREATE TABLE dept(
+    deptno INT CONSTRAINT d_n_primary PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+CREATE TABLE emp(
+	empno INT CONSTRAINT eno_primary PRIMARY KEY,
+    emp_name VARCHAR(50), 
+    job VARCHAR(50), 
+    Sal DECIMAL,
+    dept_no INT CONSTRAINT d_n_ref REFERENCES dept(deptno)
+);
+
+--Q1
+INSERT INTO dept VALUES(1,'Acc');
+INSERT INTO dept VALUES(2,'comp');
+INSERT INTO dept VALUES(3,'elect');
+INSERT INTO dept VALUES(4,'SST');
+INSERT INTO dept VALUES(5,'math');
+INSERT INTO dept VALUES(6,'eng');
+INSERT INTO dept VALUES(7,'c');
+INSERT INTO dept VALUES(8,'s');
+INSERT INTO dept VALUES(9,'elec');
+INSERT INTO dept VALUES(10,'ect');
+
+INSERT INTO emp VALUES(1,'Prisha','Prof',100000,2);
+INSERT INTO emp VALUES(2,'isha','AP',10000,1);
+INSERT INTO emp VALUES(3,'Prsha','Lect',200000,3);
+INSERT INTO emp VALUES(4,'Priha','Prof',1000,4);
+INSERT INTO emp VALUES(5,'Prish','AP',300000,5);
+INSERT INTO emp VALUES(6,'Prisha','Prof',100000,6);
+INSERT INTO emp VALUES(7,'isha','AP',10000,7);
+INSERT INTO emp VALUES(8,'Prsha','Lect',200000,8);
+INSERT INTO emp VALUES(9,'Priha','Prof',1000,9);
+INSERT INTO emp VALUES(10,'Prish','AP',300000,10);
+
+--Q2
+SELECT COUNT(empno) FROM emp;
+
+--Q3
+SELECT COUNT(deptno) FROM dept;
+
+--Q4
+--SELECT * FROM Emp GROUP BY dept_no;
+--the above command didnt work because every column must b either with group by or have an aggreate function
+--i.e suppose u write deptno, COUNT(Ename),empno GROUP BY ....
+--this will again give error because empno doesnt have aggreate function neither does it have group by function
+SELECT deptno,dept_name,empno,emp_name,job,sal FROM Emp JOIN dept ON dept_no=deptno ORDER BY dept_no;
+
+--Q5
+INSERT INTO dept VALUES(30,'dbms');
+
+INSERT INTO emp VALUES(11,'dfcc','Prof',100000,30);
+INSERT INTO emp VALUES(12,'ddcc','AP',10000,30);
+INSERT INTO emp VALUES(13,'Peeda','Lect',200000,30);
+INSERT INTO emp VALUES(14,'Peeddca','Prof',1000,30);
+
+SELECT SUM(sal),MAX(sal),MIN(sal) FROM Emp GROUP BY dept_no HAVING dept_no=30;
+--having is just like where clause for GROUP BY
+
+--Q6
+SELECT emp_name FROM Emp WHERE sal=(SELECT MAX(sal) FROM Emp);
+
+--Q7
+SELECT SUM(sal) FROM Emp GROUP BY dept_no;
+
+--Q8
+SELECT SUM(sal) FROM Emp GROUP BY job;
+
+--Q9
+SELECT SUM(sal) FROM Emp GROUP BY dept_no,job;
+
+--Q10
+INSERT INTO dept VALUES(20,'bms');
+
+INSERT INTO emp VALUES(15,'dcc','Prof',100000,20);
+INSERT INTO emp VALUES(16,'dcc','AP',10000,20);
+INSERT INTO emp VALUES(17,'eeda','Lect',200000,20);
+INSERT INTO emp VALUES(18,'eeddca','Prof',1000,20);
+
+SELECT Avg(sal) FROM Emp WHERE dept_no=20 GROUP BY job;
+
+--The following clauses are processed after the GROUP BY clause:
+--HAVING clause
+--ORDER BY clause
+--SELECT clause
+
+--Q11
+SELECT SUM(sal) FROM Emp WHERE job <> 'manager' AND job != 'salesman' GROUP BY job;
+-- <> means not equal to 
+-- != means not equal to
+--anyone can be used
+
+--Q12
+--order by must come after group by
+--u cannot have aggreate function in where clause...add it with having
+--having can have independent aggreate functions but it cannot have conditions like dept_no=20 if group by doesnt have same col i.e dept_no here
+
+--SELECT Avg(sal) FROM Emp WHERE dept_no=20 GROUP BY Job HAVING Avg(sal)>2000 ORDER BY sal DESC;
+--The issue with this query is that the ORDER BY clause is referencing sal, which is not part of the GROUP BY clause or an aggregate function.
+
+SELECT Avg(sal) AS avg_sal FROM Emp WHERE dept_no=20 GROUP BY Job HAVING Avg(sal)>2000 ORDER BY avg_sal DESC;
+
+--Q13
+INSERT INTO emp VALUES(19,'eda','Lect',200000,20);
+INSERT INTO emp VALUES(20,'eddca','Prof',1000,30);
+INSERT INTO emp VALUES(21,'ea','Lect',200000,20);
+INSERT INTO emp VALUES(22,'edca','Prof',1000,30);
+
+SELECT COUNT(empno) AS Total_count FROM Emp WHERE dept_no<>10 GROUP BY dept_no HAVING COUNT(empno)>5 ORDER BY Total_count DESC;
+
+--Q14
+SELECT COUNT(empno) AS Total_count FROM Emp JOIN dept ON deptno=dept_no WHERE dept_name<>'comp' GROUP BY dept_no HAVING COUNT(empno)>5 ORDER BY Total_count DESC;
+
+--Q15
+SELECT COUNT(empno) FROM Emp GROUP BY job,dept_no;
+
+--Q16
+INSERT INTO dept VALUES(21,'ms');
+
+--when u have to select multiple info but group by only 1 col and har mulitple col par agg function nhi lagana then instead of group by...use order by
+SELECT D.dept_name,E.emp_name FROM Dept D LEFT JOIN Emp E ON D.deptno=E.dept_no ORDER BY D.dept_name;
+-- d basically dept table ko bol rhe ....taki baar baar dept nhi likhna pade
+--d. tabhi we know kis table ka kya col
+--we need all departments but emp can be null so left hand wale sab chahiye ...here left hand par dept hai because FROM edpt likha hai so left join
+
+--Q17
+INSERT INTO emp VALUES(23,'Ph','AP',30000,NULL); --foreign key can be NULL
+SELECT D.dept_name,E.emp_name FROM Dept D RIGHT JOIN Emp E ON D.deptno=E.dept_no ORDER BY D.dept_name;
+--aab right join since RIGHT wala pura chahhiye
+
+--Q18
+--idhar we need ki sab entries aaye chahe kisi taraf bhi NULL ho so full join hoga....ya phir u can also do left join union right join
+SELECT D.dept_name,E.emp_name FROM Dept D FULL JOIN Emp E ON D.deptno=E.dept_no ORDER BY D.dept_name;

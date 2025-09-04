@@ -1,0 +1,140 @@
+--Assignment_8
+
+CREATE TABLE Sailors (
+    sid INT PRIMARY KEY,
+    sname VARCHAR(50),
+    rating INT,
+    age REAL
+);
+
+CREATE TABLE Boats (
+    bid INT PRIMARY KEY,
+    bname VARCHAR(50),
+    color VARCHAR(20)
+);
+
+CREATE TABLE Reserves (
+    sid INT,
+    bid INT,
+    day DATE,
+    PRIMARY KEY (sid, bid, day),
+    FOREIGN KEY (sid) REFERENCES Sailors(sid),
+    FOREIGN KEY (bid) REFERENCES Boats(bid)
+);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(22, 'Dustin', 7, 45.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(29, 'Brutus', 1, 33.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(31, 'Lubber', 8, 55.5);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(32, 'Andy', 8, 25.5);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(58, 'Rusty', 10, 35.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(64, 'Horatio', 7, 35.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(71, 'Zorba', 10, 16.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(74, 'Horatio', 9, 35.0);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(85, 'Art', 3, 25.5);
+
+INSERT INTO Sailors (sid, sname, rating, age) VALUES
+(95, 'Bob', 3, 63.5);
+
+-- Insert data into Boats
+INSERT INTO Boats (bid, bname, color) VALUES
+(101, 'Interlake', 'blue');
+
+INSERT INTO Boats (bid, bname, color) VALUES
+(102, 'Interlake', 'red');
+
+INSERT INTO Boats (bid, bname, color) VALUES
+(103, 'Clipper', 'green');
+
+INSERT INTO Boats (bid, bname, color) VALUES
+(104, 'Marine', 'red');
+
+-- Insert data into Reserves
+INSERT INTO Reserves (sid, bid, day) VALUES
+(22, 101, TO_DATE('10-10-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(22, 102, TO_DATE('10-10-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(22, 103, TO_DATE('08-10-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(22, 104, TO_DATE('07-10-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(31, 102, TO_DATE('10-11-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(31, 103, TO_DATE('06-11-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(31, 104, TO_DATE('12-11-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(64, 101, TO_DATE('05-09-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(64, 102, TO_DATE('08-09-1998', 'DD-MM-YYYY'));
+
+INSERT INTO Reserves (sid, bid, day) VALUES
+(74, 103, TO_DATE('08-09-1998', 'DD-MM-YYYY'));
+
+--Q1
+SELECT DISTINCT s.sname from Sailors s INNER JOIN Reserves r ON s.sid=r.sid  WHERE r.bid IN (SELECT bid from Boats WHERE color IN ('red','green'));
+
+--Q2
+SELECT b.color,s.sname from Sailors s, Boats b ,  Reserves r WHERE s.sid=r.sid AND r.bid=b.bid AND (b.color='red' AND b.color='green');
+--Above query is wrong
+--Corrected query is written in answers
+
+--Q3
+SELECT DISTINCT s.sname from Sailors s INNER JOIN Reserves r on s.sid=r.sid WHERE r.bid=103;
+
+--Q4
+SELECT DISTINCT s.sname from Sailors s INNER JOIN Reserves r on s.sid=r.sid WHERE r.bid IN (SELECT bid from Boats where color='red');
+
+--Q5
+SELECT DISTINCT s.sname from Sailors s WHERE s.sid NOT IN (SELECT r.sid from Reserves r WHERE r.bid IN (SELECT b.bid from Boats b WHERE color='red'));
+
+--Q6
+SELECT s.sname from Sailors s WHERE s.sid IN (SELECT r.sid from Reserves r GROUP BY r.sid HAVING COUNT(r.bid)>=1);
+
+--Q7
+SELECT s.sname from Sailors s WHERE s.rating > ANY(SELECT m.rating from Sailors m WHERE m.sname='Horatio');
+--ANY means compare any one value from set
+--ALL means compare all values from set
+--IN means check if the value is inside the set
+--EXISTS checks if the set is empty(i.e atleast one value return hogi hi hogi)
+
+--Q8
+SELECT s.sname from Sailors s WHERE s.rating > ALL(SELECT m.rating from Sailors m WHERE m.sname='Horatio');
+
+--Q9
+SELECT s.sname from Sailors s WHERE s.rating >= ALL(SELECT m.rating from Sailors m);
+
+--Q10
+SELECT S.sname 
+FROM Sailors S 
+WHERE NOT EXISTS (SELECT B.bid 
+FROM Boats B 
+WHERE NOT EXISTS (SELECT R.bid FROM Reserves R  
+WHERE R.bid = B.bid 
+AND R.sid = S.sid )) ;
+--Double not exists ques famous "for all" type ques

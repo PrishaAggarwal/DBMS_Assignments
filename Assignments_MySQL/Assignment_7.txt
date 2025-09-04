@@ -1,0 +1,106 @@
+--Assignment_7
+
+--Q1
+CREATE TABLE SalesPeople (
+    Snum INT PRIMARY KEY,
+    Sname VARCHAR(50) UNIQUE NOT NULL,
+    City VARCHAR(50),
+    Comm DECIMAL(4,2)
+);
+INSERT INTO SalesPeople (Snum, Sname, City, Comm) VALUES (1001, 'Peel', 'London', 0.12);
+INSERT INTO SalesPeople (Snum, Sname, City, Comm) VALUES (1002, 'Serres', 'SanJose', 0.13);
+INSERT INTO SalesPeople (Snum, Sname, City, Comm) VALUES (1004, 'Motika', 'London', 0.11);
+INSERT INTO SalesPeople (Snum, Sname, City, Comm) VALUES (1007, 'Rifkin', 'Barcelona', 0.15);
+INSERT INTO SalesPeople (Snum, Sname, City, Comm) VALUES (1003, 'Axelrod', 'New York', 0.10);
+
+CREATE TABLE Customers (
+    Cnum INT PRIMARY KEY,
+    Cname VARCHAR(50),
+    City VARCHAR(50) NOT NULL,
+    Snum INT,
+    FOREIGN KEY (Snum) REFERENCES SalesPeople(Snum)
+);
+
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2001, 'Hoffman', 'London', 1001);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2002, 'Giovanni', 'Rome', 1003);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2003, 'Liu', 'SanJose', 1002);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2004, 'Grass', 'Berlin', 1002);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2006, 'Clemens', 'London', 1001);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2008, 'Cisneros', 'SanJose', 1007);
+INSERT INTO Customers (Cnum, Cname, City, Snum) VALUES(2007, 'Pereira', 'Rome', 1004);
+
+CREATE TABLE Orders (
+    Onum INT PRIMARY KEY,
+    Amt DECIMAL(10,2),
+    Odate DATE,
+    Cnum INT,
+    Snum INT,
+    FOREIGN KEY (Cnum) REFERENCES Customers(Cnum),
+    FOREIGN KEY (Snum) REFERENCES SalesPeople(Snum)
+);
+
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3001, 18.69, TO_DATE('1990-10-03', 'YYYY-MM-DD'), 2008, 1007);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3003, 767.19, TO_DATE('1990-10-03', 'YYYY-MM-DD'), 2001, 1001);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3002, 1900.10, TO_DATE('1990-10-03', 'YYYY-MM-DD'), 2007, 1004);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3005, 5160.45, TO_DATE('1990-10-03', 'YYYY-MM-DD'), 2003, 1002);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3006, 1098.16, TO_DATE('1990-10-03', 'YYYY-MM-DD'), 2008, 1007);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3009, 1713.23, TO_DATE('1990-10-04', 'YYYY-MM-DD'), 2002, 1003);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3007, 75.75, TO_DATE('1990-10-04', 'YYYY-MM-DD'), 2004, 1002);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3008, 4273.00, TO_DATE('1990-10-05', 'YYYY-MM-DD'), 2006, 1001);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3010, 1309.95, TO_DATE('1990-10-06', 'YYYY-MM-DD'), 2004, 1002);
+INSERT INTO Orders (Onum, Amt, Odate, Cnum, Snum) VALUES (3011, 9891.88, TO_DATE('1990-10-06', 'YYYY-MM-DD'), 2006, 1001);
+
+--Q2
+--more than 1 select statement in a line is subquery
+--every subquery inside brackets
+--single row subquery is when andar wali query is returning only 1 thing and we are using "=" in that
+--Non Correlated query is when subquery bas ek baar run hoti hai and ossi same value se puri bahar wali query run hoti hia and iska order is O(n)
+--andar and bahar wali query are independent of each other
+--next is multi row subquery
+--IN ke right and left dono taraf same amount of parameters aane chahiye i.e where Snum IN (Select Snum ) toh yeh Snum single operator hai dono taraf IN ke
+--IN is used kyuki multiple values hai 
+
+SELECT Snum,Sname from SalesPeople WHERE Snum IN (SELECT Snum from Orders WHERE Amt>2000);
+
+--Q3
+SELECT Snum from Customers GROUP BY Snum HAVING Count(Snum)>=2; 
+
+--Q4
+SELECT Sname from SalesPeople WHERE Snum IN (SELECT Snum from Customers GROUP BY Snum HAVING Count(Snum)>=2);
+
+--Q5
+SELECT City,COUNT(Snum) from SalesPeople WHERE City IN ('London','Paris') GROUP BY City;
+
+--Q6
+SELECT Cname from Customers WHERE Snum IN (SELECT Snum from SalesPeople WHERE City IN ('London','Paris'));
+
+--Q7
+SELECT Cname from Customers WHERE Cnum IN (SELECT Cnum from Orders GROUP BY Cnum HAVING SUM(Amt)=1200);
+
+--Q8
+-- u can never use order by clause inside subquery
+--bahar wali query par u can apply order by
+--Correlated subquery is when har bahar andar wale table ke ek row ke liye har baar bahar wala table row runs(i.e subquery runs for each row of outer table)
+--correlated subquery/synchronized query mein jo andar wala subquery hai voh bahar wale subquery se related hai
+--bahar wale table ka use kiya hai andar wale subquery mein
+--bahar wale query mein u cant use andar wala subquery ka table
+--EXISTS NOT EXISTS IN = these all are connectors between inner query and outer query
+
+SELECT Cname,City from Customers c WHERE Snum IN (SELECT Snum from SalesPeople s WHERE c.City=s.City);
+
+--Q9
+SELECT Sname from SalesPeople WHERE comm>0.10 AND Snum IN (SELECT Snum from Customers GROUP BY Snum HAVING Count(Snum)>2);
+    
+--Q10
+SELECT Cname,Sname from Customers c JOIN SalesPeople s ON c.Snum=s.Snum WHERE c.Cnum IN (SELECT Cnum from Orders GROUP BY Cnum HAVING Count(Cnum)=1);
+
+--Q11
+INSERT INTO SalesPeople(Snum,Sname,City,Comm) VALUES (1005,'Alex','Paris',0.11);
+SELECT Sname from SalesPeople s WHERE NOT EXISTS (SELECT Snum from Customers c WHERE s.Snum=c.Snum);
+
+--Q12
+SELECT Count(Distinct Snum),Odate from Orders GROUP BY Odate;
+
+--Q13
+SELECT COUNT(*) from SalesPeople WHERE City,Comm IN (SELECT City,Comm from SalesPeople GROUP BY City,Comm HAVING COUNT(*)>1);
+--this is wrong

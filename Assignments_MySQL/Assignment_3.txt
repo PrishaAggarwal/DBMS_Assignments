@@ -1,0 +1,156 @@
+--Assignment_3
+
+--Q1
+SELECT chr(97) AS "first" FROM DUAL; --AS "first" likhna is imp..it converts ascii values to letters
+
+--Q2
+SELECT CONCAT('Prisha',' Aggarwal') AS "Name" FROM DUAL;
+
+--Q3
+--returns first position of character in the string
+SELECT instr('Prisha','i') AS "Character" FROM DUAL;
+
+--Q4
+SELECT LENGTH('Prisha') FROM DUAL;
+
+--Q5
+CREATE TABLE Student( 
+    Rno INT, 
+    Name VARCHAR(50), 
+    DOB DATE, 
+    Gender CHAR(1), --Fixed size rahega i.e one hi rahega, VARCHAR mein size can be changed 
+    Class VARCHAR(50), 
+    College VARCHAR(100), 
+    City VARCHAR(50), 
+    Marks FLOAT   
+)
+INSERT INTO Student VALUES(1,'Prisha','03-Jan-2005','F','2nd Year','Thapar University','Patiala',100);
+INSERT INTO Student VALUES(2,'Hello','10-January-2005','F','2nd Year','Thapar University','Derabasi',100);
+INSERT INTO Student VALUES(3,'Hello123','10-January-2005','M','1st Year','Thapar University','Derabasi',80);
+INSERT INTO Student VALUES(4,'Hello124','10-February-2005','M','1st Year','Thapar University','Patiala',90);
+INSERT INTO Student VALUES(5,'Hello1234','10-March-2010','F','3rd Year','Thapar University','Derabasi',50);
+
+SELECT lPAD(Name,10,' ') FROM Student; --Name is col name and total 10 mein se if the some characters are missing then 2nd char wala character will be padded on the left hand side
+
+--Q6
+SELECT ltrim(Name) FROM Student; --removes all spaces from left hand side of the col entries
+SELECT ltrim(Name,'H') FROM Student; --removes 2nd character specified from col entries
+
+--Q7
+SELECT rpad(Name,12,'*') FROM Student; --12 total krne ke liye right hand side adds char 2 so that total becomes equal to 12
+
+--Q8
+SELECT rtrim(Name,'o') FROM student;
+
+--Q9
+SELECT replace('updown','up','down') FROM DUAL; --1st word mein jaha jaha 2nd word hai osko 3rd word se replace krdo
+SELECT replace('updown','up') FROM DUAL; --agar no 3rd word given then only 2nd word is removed from 1st word
+SELECT replace('updown',NULL,'hi') FROM DUAL;  --if 2nd word is null then no changes in 1st word
+SELECT replace(NULL,'hi','yo') FROM DUAL;   --if first word is null then null is returned
+
+--Q10
+SELECT substr('1234hello',2,5) AS "first" FROM DUAL;  --will return from 2nd position 5 characters
+
+--Q11
+SELECT initcap(Name) FROM Student; --Returns 1st letter in caps
+
+--Q12
+SELECT lower(Name) FROM Student;
+
+--Q13
+SELECT upper(Name) FROM Student;
+
+--Q14
+SELECT translate(Name,'H',4) FROM Student; --har vagah h ki jagah 4 aa jayega
+
+--Q15
+SELECT abs(-19) FROM DUAL; -- -19 ka 19 returns and 19 ka 19 hi return krega
+
+--Q16
+SELECT ceil(18.5) FROM DUAL; --returns  greatest integer near to the number
+
+--Q17
+SELECT cos(45) FROM DUAL; --45 in degree and returns value of cos 45 degree
+
+--Q18
+SELECT exp(1) FROM DUAL; --retuns e ki power jo given hai
+
+--Q19
+SELECT floor(10.8) FROM DUAL;
+
+--Q20
+SELECT mod(10,5) FROM DUAL; --returns remainder of 10 divided by 5
+
+--Q21
+SELECT power(10,9) FROM DUAL; --returns 10 ki power 9
+
+--Q22
+SELECT round(23.4567,2) FROM DUAL; --round 1st number upto 2 decimals
+
+--Q23
+SELECT sign(-2) FROM DUAL; --returns value acc to sign of given number..if positive then 1 else -1
+
+--Q24
+SELECT sqrt(2) FROM DUAL; 
+
+--Q25
+SELECT trunc(24.345,0) FROM DUAL; --it cuts the number upto number of 2nd digit given i.e if we give 2 then only 2 decimal digits will be left
+
+--Q26
+SELECT sysdate FROM DUAL;
+
+--Q27
+SELECT ADD_MONTHS('15-MARCH-2005',2) FROM DUAL; --adds 2 months to given months --put date in single quotes
+
+--Q28
+SELECT LAST_DAY('28-FEB-2024') FROM DUAL; --returns last date of month
+
+--Q29
+SELECT MONTHS_BETWEEN('1-JAN-2005','1-FEB-2005') FROM DUAL; --iska ans is -1 .....starting date should be 2nd wali
+
+--Q30
+SELECT NEXT_DAY('10-FEB-2025','Monday') FROM DUAL; --returns next monday ki date after given date
+
+--Q31
+SELECT greatest(-2,10,'7') FROM DUAL; --numbers can be in single quotes or without them, ans remains same
+
+--Q32
+SELECT least('ABCD','abcd','WXYZ') FROM DUAL; --sees it lexicographically 
+
+--Q33
+SELECT to_char(sysdate,'HH:MI:SS') FROM DUAL;
+
+--Q34
+CREATE TABLE Empy ( 
+    EmpNo INT, 
+    Ename VARCHAR(50), 
+    Job VARCHAR(50), 
+    Salary FLOAT, 
+    Commision FLOAT, 
+    DeptNo INT,
+    Date_joining DATE
+)
+    
+INSERT INTO Empy VALUES(1,'hello1','Surgeon',10000,2000,5,'20-Jan-2022');
+INSERT INTO Empy VALUES(2,'hello2','Medicine',8000,NULL,3,'19-Mar-1985');
+INSERT INTO Empy VALUES(3,'hello3','Staff',5000,NULL,2,'25-April-2025');
+INSERT INTO Empy VALUES(4,'hello4','Nurse',9000,500,1,'25-Dec-2025');
+INSERT INTO Empy VALUES(5,'hello5','Surgeon',15000,3000,5,'19-Jan-1985');
+INSERT INTO Empy VALUES(6,'raj','Chief',20000,5000,10,'07-April-2007');
+INSERT INTO Empy VALUES(7,'Raj','Salesperson',2500,NULL,20,'06-May-2006');
+INSERT INTO Empy VALUES(8,'hello8','Clerk',3000,NULL,30,'19-Jan-2019');
+INSERT INTO Empy VALUES(9,'ananya','Nurse',2000,NULL,10,'20-April-2020');
+INSERT INTO Empy VALUES(10,'abc','Clerk',2700,100,10,'17-Jan-2017');
+
+SELECT COALESCE(Commision,0)+COALESCE(Salary,0) from Empy; --Coalesce function se u can replace null values with specified values ..here its zero
+--function nvl can also be used same like the above function
+
+--Q35
+INSERT INTO Empy VALUES(11,'QWT','Clerk',2345,100,10,to_date('14-02-2025','DD-MM-YYYY'));
+SELECT * FROM Empy;
+
+--Q36
+SELECT Ename FROM Empy WHERE to_char(Date_joining,'fmyyyy')='1985';
+
+--Q37
+SELECT Ename FROM Empy WHERE to_char(Date_joining,'fmyyyy')='2025';

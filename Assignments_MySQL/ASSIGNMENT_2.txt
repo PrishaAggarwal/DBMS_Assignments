@@ -1,0 +1,87 @@
+--ASSIGNMENT_2
+
+CREATE TABLE Emp ( 
+  EmpNo INT, 
+    Ename VARCHAR(50), 
+    Job VARCHAR(50), 
+    Salary FLOAT, 
+    Commision FLOAT, 
+    DeptNo INT 
+)
+INSERT INTO Emp VALUES(1,'hello1','Surgeon',10000,2000,5);
+INSERT INTO Emp VALUES(2,'hello2','Medicine',8000,NULL,3);
+INSERT INTO Emp VALUES(3,'hello3','Staff',5000,NULL,2);
+INSERT INTO Emp VALUES(4,'hello4','Nurse',9000,500,1);
+INSERT INTO Emp VALUES(5,'hello5','Surgeon',15000,3000,5);
+INSERT INTO Emp VALUES(6,'raj','Chief',20000,5000,10);
+INSERT INTO Emp VALUES(7,'Raj','Salesperson',2500,NULL,20);
+INSERT INTO Emp VALUES(8,'hello8','Clerk',3000,NULL,30);
+INSERT INTO Emp VALUES(9,'ananya','Nurse',2000,NULL,10);
+INSERT INTO Emp VALUES(10,'abc','Clerk',2700,100,10);
+
+--Q1
+SELECT EmpNo,Ename FROM Emp WHERE DeptNo=10
+
+--Q2
+SELECT Ename FROM Emp WHERE Salary>2000
+
+--Q3
+--SELECT Ename,Job FROM Emp WHERE Job='Clerk' AND Job='Salesperson'
+SELECT Ename,Job FROM Emp WHERE Job='Clerk' OR Job='Salesperson'
+
+--Q4
+SELECT * FROM Emp WHERE Salary<3000 AND Salary>2000
+-- WHERE SALARY BETWEEN 2000 AND 3000
+
+--Q5
+SELECT * FROM Emp WHERE DeptNo=10 OR Deptno=20 OR DeptNo=30
+
+--Q6
+SELECT Ename FROM Emp WHERE Commision IS NULL
+
+--Q7
+SELECT DeptNo,Salary FROM Emp ORDER BY DeptNO ASC, Salary DESC
+
+--Q8
+SELECT Ename FROM Emp WHERE Lower(Ename) LIKE '%a%a%'
+--% means any number of characters
+-- _means single character
+--Lower se ename agar caps mein hoa then sab lower mein ho jayega and jo given hai osse compare ho jayega
+
+--Q9
+SELECT Ename FROM Emp WHERE Lower(Ename) LIKE '_b%'
+
+--Q10
+SELECT Ename FROM Emp WHERE Lower(Ename) LIKE 'a%a'
+
+--Q11
+SELECT MAX(Salary) AS "Max_Salary", MIN(Salary) AS "Min_Salary", AVG(Salary) AS 'Avg_Salary' FROM Emp WHERE DeptNo=10
+
+--Q12
+SELECT COUNT(Ename) AS "Total Count" FROM Emp WHERE DeptNo=20;
+
+--Q13
+SELECT SUM(Salary) AS "Total Salary paid to clerks" FROM Emp WHERE Job='Clerk';
+
+--Q14
+SELECT SYSDATE() FROM DUAL; --DUAL vase offline sql mein nhi lagana padhna but idhr yeh sysdate jaise functions dual jaise folder mein hai so we have to use it
+--System time galat show krega since voh apke laptop ka time not showing but instead showing server ka time
+
+--Q15
+SELECT (12*12)/13 FROM DUAL;
+--agar FROM nhi hai kahi par vaha par dual daldo since it needs FROM for sure
+--Agar FROM some table nhi hai then put DUAL
+--DUAL is  1*1 ka khali table
+--Agar kuch nhi hai then oske khali table se use krlo
+SELECT CURTIME() FROM DUAL --time de dega
+
+--Q16
+SELECT * FROM Emp WHERE Lower(Ename) LIKE 'raj';
+
+
+
+
+
+
+
+

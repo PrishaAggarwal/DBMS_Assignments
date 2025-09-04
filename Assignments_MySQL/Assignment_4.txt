@@ -1,0 +1,97 @@
+--Assignment_4
+
+--Q1
+SELECT sysdate FROM DUAL;
+
+--Q2
+SELECT to_char(sysdate,'day') FROM DUAL; --conversion functions..they dont modify the data but only return converted value
+
+--Q3
+SELECT to_char(sysdate,'Month'),to_char(sysdate,'Year') FROM DUAL;
+SELECT to_char(sysdate,'yyyysp') FROM DUAL; --to spell the year....can be done this way as well
+
+--Q4
+SELECT to_char(sysdate,'ddsp') FROM DUAL; --current date ke liye use ddsp
+--hence use sp behind anything to spell it
+
+--Q5
+SELECT to_char(sysdate,'am') FROM DUAL;
+
+--Q6
+SELECT NEXT_DAY('15-FEB-2025','Friday') FROM DUAL;
+
+--Q7
+SELECT round(sysdate,'Month') FROM DUAL;
+
+--Q8
+SELECT Trunc(sysdate,'Month') FROM DUAL;
+
+--Q9
+SELECT round(sysdate,'year') FROM DUAL;
+
+--Q10
+SELECT trunc(sysdate,'year') FROM DUAL;
+
+--Q11
+SELECT to_char(sysdate+3,'day') FROM DUAL;
+
+--Q12
+CREATE TABLE emp(
+    Empno NUMBER,
+    Name VARCHAR(20),
+    Date_of_joining Date
+);
+
+INSERT INTO emp VALUES(1,'Prisha','12-Feb-2025');
+INSERT INTO emp VALUES(2,'ishu','15-Jan-2019');
+INSERT INTO emp VALUES(3,'isha','3-Feb-2025');
+INSERT INTO emp VALUES(4,'ha','27-Jan-2025');
+INSERT INTO emp VALUES(5,'123','30-March-2020');
+INSERT INTO emp VALUES(6,'sha','28-Dec-2015');
+INSERT INTO emp VALUES(7,'hello','2-Feb-2017');
+
+SELECT * FROM emp;
+
+--Q13
+SELECT to_char(Date_of_joining,'day') FROM emp;
+
+--Q14
+SELECT * FROM emp WHERE TO_CHAR(Date_of_joining,'fmdy')='mon';
+
+--Q15
+SELECT * FROM emp WHERE to_char(Date_of_joining,'fmmon')='feb';
+--fm is "fill mode" modifier, which removes leading and trailing spaces from the output
+
+--Q16
+SELECT * FROM emp WHERE Date_of_joining BETWEEN sysdate-30 AND sysdate;
+
+--Q17
+CREATE TABLE Trains(
+    TrainNo NUMBER(6) PRIMARY KEY,
+    Date_of_Departure date,
+    Time_of_departure timestamp,
+    Time_of_Arrival timestamp
+);
+
+--Q18
+INSERT INTO Trains VALUES(12345,'12-Feb-2025','12-Feb-2025 12:04:12','12-Feb-2025 12:45:34');
+INSERT INTO Trains VALUES(1345,'10-March-2017','10-March-2017 06:06:30pm','10-March-2017 08:40:04pm');
+INSERT INTO Trains VALUES(1245,'12-Feb-2025','12-Feb-2025 05:04:12pm','12-Feb-2025 08:45:34pm');
+INSERT INTO Trains VALUES(345,'12-Feb-2025','12-Feb-2025 04:30:12pm','12-Feb-2025 06:45:34pm');
+INSERT INTO Trains VALUES(45,'12-Feb-2025','12-Feb-2025 08:04:12pm','12-Feb-2025 10:45:34pm');
+--time values only between 1-12...aage pm likhdo after 12 afternoon
+
+--Q19
+SELECT * FROM Trains;
+
+--Q20
+SELECT to_char(TIME_OF_DEPARTURE,'HH:MI:SS'),to_char(TIME_OF_ARRIVAL,'HH:MI:SS') FROM Trains;
+
+--Q21
+SELECT * FROM Trains WHERE to_char(TIME_OF_ARRIVAL,'pm')='pm';
+
+--Q22
+SELECT to_char(sysdate,'HH:MI:SS') FROM DUAL;
+INSERT INTO Trains VALUES(1202,'15-Feb-2025','15-Feb-2025 12:20:03','16-Feb-2025 10:03:07pm');
+INSERT INTO Trains VALUES(202,'15-Feb-2025','15-Feb-2025 12:30:03','16-Feb-2025 10:03:07pm');
+SELECT TrainNo FROM Trains WHERE Time_of_Departure BETWEEN sysdate AND (sysdate + INTERVAL '1' HOUR);

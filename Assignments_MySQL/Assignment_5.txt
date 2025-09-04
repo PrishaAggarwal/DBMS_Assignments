@@ -1,0 +1,236 @@
+--Assignment_5
+
+--Q1
+CREATE TABLE dept(
+    deptno INT CONSTRAINT d_n_primary PRIMARY KEY,
+    dept_name VARCHAR(50) CONSTRAINT da_check CHECK (dept_name IN ('Acc','comp','elect'))
+    --CHECK IN means ki bas jo given hai osmein entries ho sakti bas
+    --giving name to constraints in this as well
+);
+
+--Q2
+CREATE TABLE emp(
+	empno INT CONSTRAINT eno_primary PRIMARY KEY,
+    emp_name VARCHAR(50) CONSTRAINT e_unique UNIQUE,
+    job VARCHAR(50) CONSTRAINT j_check CHECK (job IN ('Prof','AP','Lect')),
+    Sal DECIMAL CONSTRAINT s_n_null NOT NULL,
+    dept_no INT CONSTRAINT d_n_ref REFERENCES dept(deptno),
+    --Here dept_no of this table the name can change of the col
+    mgr_no INT CONSTRAINT m_n_ref REFERENCES emp(empno)
+    --this is child table since ismein reference hai
+    --Foreign key can be written in another way
+    --FOREIGN KEY(mgr_no) REFERENCES dept(deptno)
+    --Foreign key is dept no .....both tables have same dept no...2 tables mein relation banaya hai
+    --If already ek table bana hai then why make same info again in new table and instead link 2 tables using foreign key
+    --Self referential key is mgr_no  i.e same table se hi reference le rhe info ...i.e isse table ka khud se relation
+    --basically har employee ke samne likhenge ki who is their head and head khud bhi ek employee hai so same table se reference
+);
+
+--Q3
+CREATE TABLE S(
+    sno INT CONSTRAINT s_n_pri PRIMARY KEY,
+    sname VARCHAR(50),
+    city VARCHAR(50)
+);
+
+--Q4
+CREATE TABLE P(
+    pno INT CONSTRAINT p_n_pri PRIMARY KEY,
+    pname VARCHAR(50),
+    color VARCHAR(50)
+);
+
+--Q5
+CREATE TABLE J(
+    jno INT CONSTRAINT j_n_pri PRIMARY KEY,
+    jname VARCHAR(50),
+    city VARCHAR(50)
+);
+
+--Q6
+CREATE TABLE SPJ(
+    --composite primary is when more than one primary key banani hai humne
+    sno INT,
+    pno INT,
+    jno INT,
+    qty INT,
+    CONSTRAINT s_p_j_pri PRIMARY KEY(sno,pno,jno),
+    CONSTRAINT s_ref FOREIGN KEY(sno) REFERENCES S(sno),
+    CONSTRAINT p_ref FOREIGN KEY(pno) REFERENCES P(pno),
+    CONSTRAINT j_ref FOREIGN KEY(jno) REFERENCES J(jno)
+);
+
+--Q7
+INSERT INTO dept VALUES(1,'Acc');
+INSERT INTO dept VALUES(2,'comp');
+INSERT INTO dept VALUES(3,'elect');
+
+INSERT INTO emp VALUES(1,'Prisha','Prof',100000,2,1);
+INSERT INTO emp VALUES(2,'isha','AP',10000,1,1);
+INSERT INTO emp VALUES(3,'Prsha','Lect',200000,3,1);
+INSERT INTO emp VALUES(4,'Priha','Prof',1000,1,1);
+INSERT INTO emp VALUES(5,'Prish','AP',300000,3,1);
+
+INSERT INTO S VALUES(1,'Hello','Jalandhr');
+INSERT INTO S VALUES(2,'Hell','Patiala');
+INSERT INTO S VALUES(3,'Helo','Patiala');
+INSERT INTO S VALUES(4,'Hello123','Bhatinda');
+INSERT INTO S VALUES(5,'Hello12','Amritsra');
+
+INSERT INTO P VALUES(1,'Hello12','Red');
+INSERT INTO P VALUES(2,'ello12','Pink');
+INSERT INTO P VALUES(3,'Hello1','Yellow');
+INSERT INTO P VALUES(4,'Hlo12','Maganta');
+INSERT INTO P VALUES(5,'Hell2','Blue');
+
+INSERT INTO J VALUES(1,'ell2','Bathinda');
+INSERT INTO J VALUES(2,'ll2','Jalandhr');
+INSERT INTO J VALUES(3,'ell','Patiala');
+INSERT INTO J VALUES(4,'el2','Patiala');
+INSERT INTO J VALUES(5,'el','Amritsar');
+
+INSERT INTO SPJ VALUES(1,1,1,5);
+INSERT INTO SPJ VALUES(2,3,5,10);
+INSERT INTO SPJ VALUES(3,2,4,7);
+INSERT INTO SPJ VALUES(4,5,2,12);
+INSERT INTO SPJ VALUES(5,4,3,8);
+
+--Q8
+ALTER TABLE Emp DROP CONSTRAINT s_n_null;
+--Another method to remove not null constraint if it is not named
+ALTER TABLE Emp Modify sal NULL; --it means now salary can have null values
+
+--Q9
+SELECT constraint_name,constraint_type,search_condition FROM user_constraints WHERE table_name='emp';
+--this is called a query
+--this command shall also work if no name is given by you since system also gives names to contraints
+
+SELECT column_name FROM all_tab_columns WHERE table_name = 'emp'; 
+--to check all col in the table
+
+SELECT username FROM user_users;
+--since top command (i.e just under Q9)is not working and showing no data..we gonna add the owner's name
+--we found the owner name from above command
+SELECT constraint_name,constraint_type FROM user_constraints WHERE table_name='emp' AND owner='SQL_MISTMEEYECZCECYCPJJLBWPDO';
+--still no data
+
+--Q10
+--since we are removing constraints ...there can be multiple constraints in the table
+--so its better to name them....u can name them while making the table
+--like this
+--Constraint hejeje PRIMARY KEY(EmpId)
+--u cant rename the constaint once its made
+--to rename first drop constaint with the name system gave it and then add it again
+ALTER TABLE Emp DROP CONSTRAINT e_unique;
+
+--Q11
+ALTER TABLE Emp DROP CONSTRAINT d_n_ref;
+
+--Q12
+--table level constraint is when the constraint is applied to the table as a whole and not columns
+ALTER TABLE Emp ADD CONSTRAINT dn_ref FOREIGN KEY(dept_no) REFERENCES dept(deptno) ON DELETE SET NULL;
+--on delete set null means that if parent mein that particular department is deleted then child mein os foreign key value ko null kr denge
+--it is a table label constraint since foreign key is the one jisse two tables apas mein join hote hia and on delete setv null is constraint jo foriegn key par lagta hai
+
+--Q13
+ALTER TABLE dept DROP CONSTRAINT da_check;
+
+--Q14
+--always remember to name a constraint
+--but u cannot name a deafult constraint
+ALTER TABLE Emp ADD COMM NUMBER DEFAULT 0;
+
+--Q15
+ALTER TABLE Emp MODIFY COMM DEFAULT NULL;
+
+--Q16
+-- Create the new table with the same structure
+CREATE TABLE emp_dup AS 
+SELECT * FROM emp WHERE 1=0;
+--1=0 always false so select command doesnt return the rows
+--AS is used to define new table's structure
+
+-- Copy the data from the original table
+INSERT INTO emp_dup
+SELECT * FROM emp;
+
+--Q17
+CREATE TABLE dept_dup AS
+SELECT deptno AS d_no, dept_name AS d_name 
+FROM dept;
+DESC dept_dup;
+SELECT * FROM dept_dup;
+--idhr humne WHERE 1=0 use nhi kra so all data also copied
+
+--Q18
+CREATE TABLE dept_dup1 AS
+SELECT deptno AS d_no, dept_name AS d_name 
+FROM dept WHERE 1=0;
+SELECT * FROM dept_dup1;
+--now data is not copied
+
+--Q19
+INSERT INTO emp VALUES(100,'HI','AP',10000,3,1,0);
+UPDATE Emp SET emp_name='Hi',job='Prof' WHERE empno=100;
+SELECT * FROM Emp;
+
+--Q20
+--here voilation can come due to child parent tables
+--in our command mgr_no is self referential and here it belongs to comp  dept so its giving error
+--first update it and then u can delete the comp department record
+UPDATE Emp SET mgr_no=3 WHERE mgr_no=1;
+DELETE FROM Emp WHERE dept_no=(SELECT deptno FROM dept WHERE dept_name='comp');
+
+--Q21
+--this ques can be done in 2 ways 
+--either first delete records of employees with dept no 101 from emp and then delete 101 department from dept table
+--or use the command that is on delete cascade
+--iss command se automatically child record is deleted if parent record is deleted
+
+INSERT INTO dept VALUES(101,'sci');
+INSERT INTO dept VALUES(102,'sst');
+INSERT INTO dept VALUES(111,'math');
+
+INSERT INTO emp VALUES(1,'Prisha','Prof',100000,101,3,0);
+INSERT INTO emp VALUES(6,'isha','AP',10000,102,3,0);
+INSERT INTO emp VALUES(7,'Prsha','Lect',200000,111,3,0);
+INSERT INTO emp VALUES(8,'Priha','Prof',1000,101,3,0);
+INSERT INTO emp VALUES(9,'Prish','AP',300000,102,3,0);
+
+SELECT * FROM emp;
+
+UPDATE Emp SET dept_no=NULL WHERE dept_no=101;
+DELETE FROM dept WHERE deptno=101;
+
+--Q22
+--since delete krne hai child mein records toh its better ki constraint lga diya
+
+--1st method without cascade
+--DELETE FROM Emp WHERE dept_no=102;
+--DELETE FROM dept WHERE deptno=102;
+
+--2nd method with cascade
+--phele drop the constraint because already existing constaint ko further changes pure pure nhi kr sakte 
+ALTER TABLE Emp DROP CONSTRAINT dn_ref;
+ALTER TABLE Emp ADD CONSTRAINT del_ref FOREIGN KEY (dept_no) REFERENCES dept(deptno) ON DELETE CASCADE;
+
+DELETE FROM dept WHERE deptno=102;
+
+--Q23
+INSERT INTO Emp VALUES(111,'hello123','AP',11111,1,3,0);
+INSERT INTO Emp VALUES(114,'hello1010','AP',1111,1,111,0);
+
+UPDATE Emp SET mgr_no=NULL WHERE mgr_no=111;
+DELETE FROM Emp WHERE empno=111;
+
+--Q24
+INSERT INTO Emp VALUES('112','Ravi','AP',1111,1,3,0);
+INSERT INTO Emp VALUES('1120','wer','AP',1111,1,112,0);
+INSERT INTO Emp VALUES('1121','i','AP',1111,1,112,0);
+INSERT INTO Emp VALUES('1122','R','AP',1111,1,112,0);
+
+UPDATE Emp SET mgr_no=NULL WHERE mgr_no=(SELECT empno FROM Emp WHERE emp_name='Ravi');
+DELETE FROM Emp WHERE emp_name='Ravi';
+
+--Q25
+DROP TABLE emp_dup;

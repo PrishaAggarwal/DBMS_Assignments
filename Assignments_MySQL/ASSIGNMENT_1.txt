@@ -1,0 +1,73 @@
+--ASSIGNMENT_1
+
+--Q1
+CREATE TABLE Student( 
+    Rno INT, 
+    Name VARCHAR(50), 
+    DOB DATE, 
+    Gender CHAR(1), --Fixed size rahega i.e one hi rahega, VARCHAR mein size can be changed 
+    Class VARCHAR(50), 
+    College VARCHAR(100), 
+    City VARCHAR(50), 
+    Marks FLOAT   
+)
+
+--Q2
+--INSERT INTO Student VALUES(1,'Prisha','2005-01-03','F','2nd Year','Thapar University','Patiala','100')
+--by default aise accept nhi hogi value since confusion ki its 3rd jan or 1st march
+--Instead write TO_DATE('2005-01-03','yyyy-mm-dd')
+--By default format is 03-JAN-2005 jismein jan can be jan or January
+INSERT INTO Student VALUES(1,'Prisha','03-Jan-2005','F','2nd Year','Thapar University','Patiala',100)
+--INSERT INTO Student VALUES(1,'Prisha','03-January-2005','F','2nd Year','Thapar University','Patiala',100)
+INSERT INTO Student VALUES(2,'Hello','10-January-2005','F','2nd Year','Thapar University','Derabasi',100)
+INSERT INTO Student VALUES(3,'Hello123','10-January-2005','M','1st Year','Thapar University','Derabasi',80)
+--Double quotes also don't work here
+INSERT INTO Student VALUES(4,'Hello124','10-February-2005','M','1st Year','Thapar University','Patiala',90)
+INSERT INTO Student VALUES(5,'Hello1234','10-March-2010','F','3rd Year','Thapar University','Derabasi',50)
+
+
+--Q3
+SELECT * FROM Student
+--It can be shown in any order...not according to roll number
+
+--Q4
+DESC Student
+
+--Q5
+SELECT Rno,Name,Class FROM Student WHERE City='Patiala'
+
+--Q6
+SELECT * FROM Student ORDER BY Rno ASC 
+--Fpr descending write DESC and by default if u only write ORDER BY Rno then ascending order mein hoga
+
+--Q7
+UPDATE Student SET Marks=89 WHERE Rno=5
+SELECT * FROM Student
+
+--Q8
+INSERT INTO Student VALUES(9,'Hello134','10-March-2006','M','4th Year','Thapar University','Derabasi',40)
+SELECT * FROM Student
+UPDATE Student SET Name='Me',City='Amritsar' WHERE Rno=9
+SELECT * FROM Student
+
+--Q10
+DELETE FROM Student WHERE City='Amritsar'
+--DELETE command se row delete kr sakte
+--To delete all rows,write DELETE FROM table_name
+--TRUNCATE TABLE table_name
+--It deletes all rows of table but doesn't delete table structure
+--DROP TABLE table_name
+--It deletes whole of the table including the structure of the table
+SELECT * FROM Student
+
+--Q11
+DELETE FROM Student WHERE Marks<30
+SELECT * FROM Student
+
+
+
+
+
+
+
+
